@@ -67,7 +67,7 @@ nomes_excluir <- c(
 
 PAM_VERDE_BASELINE_2026 <- read_excel(
   "PAM_VERDE_BASELINE_ENDLINE_CICLO_4.xlsx"
-  ) %>%
+) %>%
   mutate(
     `Nomes Das Empreendedoras` = toupper(
       stringr::str_squish(
@@ -990,7 +990,7 @@ Financeiro_Beira <- Financeiro_Beira %>%
 
 ############################## BEIRA
 
-PERFIL_PAM_VERDE_BEIRA_C3_2026 <- read_excel("PERFIL_PAM_VERDE_BEIRA_C3_2026.xlsx")
+# PERFIL_PAM_VERDE_BEIRA_C3_2026 <- read_excel("PERFIL_PAM_VERDE_BEIRA_C3_2026.xlsx")
 
 # Presencas_Colectivas_Beira <- read_excel("Presencas_Colectivas_Beira.xlsx")
 
