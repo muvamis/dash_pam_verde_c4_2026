@@ -586,12 +586,17 @@ Presencas_Colectivas_Base <- bind_rows(
   ) %>%
   padronizar_sessoes()
 
-# 
-# # NAMPULA
+
+# NAMPULA
 Presencas_Colectivas_Nampula <- Presencas_Colectivas_Base %>%
   filter(Cidade == "Nampula") %>%
-  organizar_presencas()
-
+  organizar_presencas() %>%
+  mutate(
+    across(
+      where(is.character),
+      ~ tidyr::replace_na(.x, "Ausente")
+    )
+  )
 
 # BEIRA
 Presencas_Colectivas_Beira <- Presencas_Colectivas_Base %>%
@@ -617,11 +622,11 @@ Webinars_Base <- bind_rows(
       
       Nome_Sessao ==
         "Sessao20 – Webinar2 Práticas sustentáveis" ~
-        "Sessao_20",
+        "Sessao_21",
       
       Nome_Sessao ==
         "Sessao21 – Webinar3 Marketing Digital" ~
-        "Sessao_21",
+        "Sessao_20",
       
       TRUE ~ Nome_Sessao
     )
@@ -676,10 +681,16 @@ organizar_webinars <- function(base) {
 
 
 # # NAMPULA
+# NAMPULA
 Webinars_Nampula <- Webinars_Base %>%
   filter(Cidade == "Nampula") %>%
-  organizar_webinars()
-
+  organizar_webinars() %>%
+  mutate(
+    across(
+      where(is.character),
+      ~ tidyr::replace_na(.x, "Ausente")
+    )
+  )
 
 # BEIRA
 Webinars_Beira <- Webinars_Base %>%
@@ -756,16 +767,116 @@ organizar_feiras <- function(base) {
 }
 
 
-# # NAMPULA
+
+# NAMPULA
 Feiras_Nampula <- Feiras_Base %>%
   filter(Cidade == "Nampula") %>%
-  organizar_feiras()
-
+  organizar_feiras() %>%
+  mutate(
+    across(
+      where(is.character),
+      ~ tidyr::replace_na(.x, "Ausente")
+    )
+  )
 
 # BEIRA
 Feiras_Beira <- Feiras_Base %>%
   filter(Cidade == "Beira") %>%
   organizar_feiras()
+
+# ============================================================
+# IMPORTAR PRESENÇAS INDIVIDUAIS
+# ============================================================
+
+Presencas_Individuais <- read_excel("Presencas_Individuais.xlsx")
+
+
+# ============================================================
+# RENOMEAR COLUNAS
+# ============================================================
+
+Presencas_Individuais <- Presencas_Individuais %>%
+  rename(
+    ID_MUVA           = Nome_Empreendedora.ID_Da_Empreendedoras,
+    Nome_Sessao       = Nome_da_Sess_o,
+    Cidade            = Nome_Empreendedora.Distrito,
+    Presença          = Presen_a,
+    Nome_Participante = Nome_Empreendedora.zc_display_value,
+    Status            = Nome_Empreendedora.Status,
+    Ciclo             = Nome_Empreendedora.Ciclo
+  ) %>%
+  filter(Status %in% c("Activa", "Desistente")) %>%
+  select(
+    -any_of(names(.)[c(8, 9, 11)])
+  )
+
+# ============================================================
+# ORGANIZAR SESSÕES INDIVIDUAIS
+# ============================================================
+
+organizar_individuais <- function(base) {
+  
+  base %>%
+    select(
+      Cidade,
+      Pesquisadores,
+      Ciclo,
+      Status,
+      ID_MUVA,
+      Nome_Participante,
+      Nome_Sessao,
+      Presença
+    ) %>%
+    
+    pivot_wider(
+      names_from = Nome_Sessao,
+      values_from = Presença,
+      values_fn = ~ first(.x)
+    ) %>%
+    
+    {
+      sessoes <- grep(
+        "^Sessao_?\\d+$|^Sessão Individual \\d+$",
+        names(.),
+        value = TRUE
+      )
+      
+      sessoes <- sessoes[
+        order(
+          as.numeric(
+            stringr::str_extract(sessoes, "\\d+")
+          )
+        )
+      ]
+      
+      select(
+        .,
+        Pesquisadores,
+        Cidade,
+        Ciclo,
+        Status,
+        ID_MUVA,
+        Nome_Participante,
+        all_of(sessoes)
+      )
+    }
+}
+
+
+# ============================================================
+# BASE FINAL - SESSÕES INDIVIDUAIS
+# ============================================================
+
+Presencas_Individuais <- organizar_individuais(
+  Presencas_Individuais
+) %>%
+  mutate(
+    across(
+      where(is.character),
+      ~ tidyr::replace_na(.x, "Ausente")
+    )
+  )
+
 
 
 # ============================================================

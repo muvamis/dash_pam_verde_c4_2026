@@ -1,116 +1,358 @@
 
-
 ui <- navbarPage(
   title = "PAM_VERDE",
   
-  # ------------------ Estilo e Tema ------------------
+  # ========================================================
+  # CABEÇALHO E ESTILOS
+  # ========================================================
+  
   header = tags$head(
+    
     tags$style(HTML("
-
+      
+      body {
+        background-color: #F7F2F2;
+        font-family: 'Segoe UI', Arial, sans-serif;
+      }
+      
+      /* NAVBAR */
+      
       .navbar {
-        background-color: #9442d4;
+        background-color: #9442D4 !important;
+        border: none !important;
+        border-radius: 0;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.12);
       }
-
-      .navbar-default .navbar-nav > li > a {
-        color: white;
-        font-weight: bold;
-      }
-
+      
+      .navbar-default .navbar-nav > li > a,
       .navbar-default .navbar-brand {
-        color: white;
+        color: white !important;
         font-weight: bold;
       }
-
+      
+      .navbar-default .navbar-nav > .active > a,
+      .navbar-default .navbar-nav > .active > a:hover {
+        background-color: #7130A8 !important;
+        color: white !important;
+      }
+      
+      .navbar-default .navbar-nav > li > a:hover {
+        background-color: #7130A8 !important;
+        color: white !important;
+      }
+      
+      /* SELECTOR DE IDIOMAS */
+      
+      @media (min-width: 768px) {
+        .navbar-collapse > ul.navbar-nav {
+          display: flex !important;
+          align-items: center;
+          width: 100%;
+        }
+        
+        .navbar-collapse > ul.navbar-nav > li.idioma-selector {
+          margin-left: auto !important;
+          float: none !important;
+        }
+      }
+      
+      .idioma-selector {
+        padding: 8px 15px;
+        list-style: none;
+      }
+      
+      .idioma-selector select {
+        background-color: #7130A8 !important;
+        color: white !important;
+        border: 1px solid white !important;
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-weight: bold;
+        min-width: 150px;
+        height: 34px;
+        cursor: pointer;
+      }
+      
+      .idioma-selector select option {
+        background-color: white;
+        color: #7130A8;
+      }
+      
+      @media (max-width: 767px) {
+        .navbar-collapse > ul.navbar-nav {
+          display: block !important;
+        }
+        
+        .idioma-selector {
+          margin-left: 0 !important;
+          padding: 10px 15px;
+        }
+      }
+      
+      /* CONTEÚDO */
+      
       .tab-content {
-        background: #ffffff;
-        padding: 15px;
-        border-radius: 10px;
+        background: #FFFFFF;
+        padding: 20px;
+        border-radius: 12px;
+        margin: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
       }
-
+      
+      .container-fluid {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      
+      /* ABAS INTERNAS */
+      
+      .nav-tabs {
+        border-bottom: 2px solid #EAE2EF;
+      }
+      
       .nav-tabs > li > a {
-        color: #6a1b9a;
+        color: #7130A8;
         font-weight: bold;
+        border-radius: 8px 8px 0 0;
       }
-
+      
       .nav-tabs > li.active > a,
       .nav-tabs > li.active > a:focus,
       .nav-tabs > li.active > a:hover {
-        background-color: #9442d4 !important;
+        background-color: #9442D4 !important;
         color: white !important;
+        border-color: #9442D4 !important;
       }
- /* =========================
-       VALUE BOXES (KPIs)
-    ========================== */
-    .value-box-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: stretch;
-      gap: 15px;
-      margin-top: 10px;
-    }
-
-    .value-box {
-      flex: 1 1 180px;
-      max-width: 220px;
-      min-width: 160px;
-
-      padding: 16px;
-      border-radius: 14px;
-      color: white;
-      font-weight: bold;
-      text-align: center;
-
-      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-      transition: all 0.25s ease-in-out;
-    }
-
-    .value-box:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-    }
-
-    /* =========================
-       CORES
-    ========================== */
-    .blue   { background-color: #6a1b9a; }
-    .green  { background-color: #5cd6c7; }
-    .orange { background-color: #f77333; }
-    .yellow { background-color: #f9a825; color: #000; }
-    .purple { background-color: #004c91; }
-
-    /* =========================
-       TEXTO
-    ========================== */
-    .value-title {
-      font-size: 13px;
-      margin-top: 6px;
-      opacity: 0.95;
-    }
-
-    .value-number {
-      font-size: 22px;
-      font-weight: 800;
-    }
-
-    /* =========================
-       RESPONSIVO
-    ========================== */
-    @media (max-width: 768px) {
+      
+      /* KPIs */
+      
+      .value-box-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: stretch;
+        gap: 15px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+      }
+      
       .value-box {
-        flex: 1 1 45%;
+        flex: 1 1 180px;
+        max-width: 220px;
+        min-width: 160px;
+        padding: 16px;
+        border-radius: 14px;
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+        transition: all 0.25s ease-in-out;
       }
-    }
-
-    @media (max-width: 480px) {
-      .value-box {
-        flex: 1 1 100%;
+      
+      .value-box:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.20);
       }
-    }
-
+      
+      .blue {
+        background-color: #9442D4;
+      }
+      
+      .green {
+        background-color: #5CD6C7;
+        color: #1F2136;
+      }
+      
+      .orange {
+        background-color: #F77333;
+      }
+      
+      .yellow {
+        background-color: #F9A825;
+        color: #1F2136;
+      }
+      
+      .purple {
+        background-color: #7130A8;
+      }
+      
+      .value-title {
+        font-size: 13px;
+        margin-top: 6px;
+        opacity: 0.95;
+      }
+      
+      .value-number {
+        font-size: 22px;
+        font-weight: 800;
+      }
+      
+      /* PAINÉIS */
+      
+      .well {
+        background-color: #FFFFFF;
+        border: 1px solid #EAE2EF;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      }
+      
+      .panel {
+        border-radius: 10px;
+        border-color: #EAE2EF;
+      }
+      
+      .control-label {
+        color: #1F2136;
+        font-weight: 600;
+      }
+      
+      /* TABELAS */
+      
+      table.dataTable thead th {
+        background-color: #9442D4;
+        color: white;
+        font-weight: bold;
+      }
+      
+      table.dataTable tbody tr:hover {
+        background-color: #F3EAF9 !important;
+      }
+      
+      /* RESPONSIVIDADE */
+      
+      @media (max-width: 768px) {
+        .value-box {
+          flex: 1 1 45%;
+        }
+        
+        .tab-content {
+          margin: 5px;
+          padding: 12px;
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .value-box {
+          flex: 1 1 100%;
+          max-width: 100%;
+        }
+      }
+      
+    ")),
+    
+    # ========================================================
+    # JAVASCRIPT - SELECTOR DE IDIOMAS
+    # ========================================================
+    
+    tags$script(HTML("
+      
+      (function() {
+        'use strict';
+        
+        var LS_KEY = 'pamverde_idioma';
+        
+        function inserirSelector() {
+          
+          var nav = $('.navbar-collapse > ul.navbar-nav').first();
+          
+          if (!nav.length) return false;
+          
+          if ($('#idioma_app').length) return true;
+          
+          var idioma = 'pt';
+          
+          try {
+            idioma = localStorage.getItem(LS_KEY) || 'pt';
+          } catch(e) {}
+          
+          if (['pt', 'en', 'fr'].indexOf(idioma) === -1) {
+            idioma = 'pt';
+          }
+          
+          var seletor = $(
+            '<li class=\"idioma-selector\">' +
+              '<select id=\"idioma_app\" ' +
+              'aria-label=\"Selecionar idioma\">' +
+                '<option value=\"pt\">🇲🇿 Português</option>' +
+                '<option value=\"en\">🇬🇧 English</option>' +
+                '<option value=\"fr\">🇫🇷 Français</option>' +
+              '</select>' +
+            '</li>'
+          );
+          
+          var select = seletor.find('select');
+          
+          select.val(idioma);
+          
+          nav.append(seletor);
+          
+          // Enviar idioma inicial ao Shiny
+          Shiny.setInputValue(
+            'idioma_app',
+            idioma,
+            {priority: 'event'}
+          );
+          
+          // Aplicar idioma no tradutor
+          if (window.PAMi18n) {
+            window.PAMi18n.setLang(idioma);
+          }
+          
+          // Detectar alteração
+          select.on('change', function() {
+            
+            var novoIdioma = $(this).val();
+            
+            try {
+              localStorage.setItem(LS_KEY, novoIdioma);
+            } catch(e) {}
+            
+            Shiny.setInputValue(
+              'idioma_app',
+              novoIdioma,
+              {priority: 'event'}
+            );
+            
+            if (window.PAMi18n) {
+              window.PAMi18n.setLang(novoIdioma);
+            }
+            
+          });
+          
+          return true;
+        }
+        
+        function iniciar() {
+          
+          var tentativas = 0;
+          
+          var intervalo = setInterval(function() {
+            
+            tentativas++;
+            
+            if (inserirSelector() || tentativas >= 30) {
+              clearInterval(intervalo);
+            }
+            
+          }, 300);
+          
+        }
+        
+        $(document).ready(iniciar);
+        
+        $(document).on('shiny:connected', iniciar);
+        
+      })();
+      
     "))
+    
   ),
   
+  # ========================================================
+  # FICHEIRO JAVASCRIPT DE TRADUÇÃO
+  # ========================================================
+  
+  tags$script(src = "i18n/i18n.js"),
   # ==========================================================
   # PÁGINA 1 - INDICADORES_CICLO_4
   # ==========================================================
@@ -1514,6 +1756,7 @@ ui <- navbarPage(
         )
       ),
       
+      
       # =========================
       # ABA 2 - PRESENÇAS
       # =========================
@@ -1522,6 +1765,7 @@ ui <- navbarPage(
         
         tabsetPanel(
           
+          # 1. PRESENÇAS COLECTIVAS
           tabPanel(
             "Presenças Colectivas",
             
@@ -1567,6 +1811,7 @@ ui <- navbarPage(
             )
           ),
           
+          # 2. WEBINARS
           tabPanel(
             "Webinars",
             
@@ -1612,17 +1857,12 @@ ui <- navbarPage(
             )
           ),
           
-          # ==========================================================
-          # ABA Feiras_Nampula - MONITORIA
-          # ==========================================================
-          
+          # 3. FEIRAS
           tabPanel(
             tagList(icon("store"), "Feiras_Nampula"),
             
             sidebarLayout(
-              
               sidebarPanel(
-                
                 selectInput(
                   "filtro_monitoria_feira",
                   "Selecione Cidade:",
@@ -1636,42 +1876,64 @@ ui <- navbarPage(
                   choices = c("Todas"),
                   selected = "Todas"
                 )
-                
               ),
               
-              
               mainPanel(
-                
-                # div(
-                #   class = "value-box-container",
-                #   
-                #   uiOutput("total_participantes_feira"),
-                #   uiOutput("total_sessoes_feira"),
-                #   uiOutput("taxa_presenca_feira")
-                #   
-                # ),
-                # 
-                # br(),
-                
                 fluidRow(
-                  
                   column(
                     12,
                     uiOutput("texto_feira"),
                     plotlyOutput("grafico_feira")
                   )
-                  
                 ),
                 
                 br(),
                 
                 DTOutput("tabela_feira")
+              )
+            )
+          ),
+          
+          # 4. SESSÕES INDIVIDUAIS
+          tabPanel(
+            tagList(icon("user"), "Sessões Individuais"),
+            
+            sidebarLayout(
+              sidebarPanel(
+                selectInput(
+                  "filtro_monitoria_individual",
+                  "Selecione Cidade:",
+                  choices = c("Todas", unique(Presencas_Individuais$Cidade)),
+                  selected = "Todas"
+                ),
                 
+                selectInput(
+                  "pesquisador_individual",
+                  "Selecione Pesquisador(a):",
+                  choices = c("Todas", unique(Presencas_Individuais$Pesquisadores)),
+                  selected = "Todas"
+                )
+              ),
+              
+              mainPanel(
+                fluidRow(
+                  column(
+                    12,
+                    uiOutput("texto_individual"),
+                    plotlyOutput("grafico_sessoes_ind")
+                  )
+                ),
+                
+                br(),
+                
+                DTOutput("tabela_presencas_ind")
               )
             )
           )
-        )
-      ),
+          
+        ) 
+      ), 
+      
       
       # =========================
       # ABA 3 - GRÁFICOS (SEM SIDEBAR OU FUTURO)
@@ -2358,6 +2620,14 @@ ui <- navbarPage(
 # ==========================================================
 
 server <- function(input, output, session) {
+  
+  observeEvent(input$idioma_app, {
+    
+    idioma_actual <- input$idioma_app
+    
+    # Mantém aqui a tua lógica de tradução existente
+    
+  }, ignoreInit = FALSE)
   
   # ===============================================================
   # 2️⃣ DADOS PERFIL
@@ -16317,14 +16587,16 @@ server <- function(input, output, session) {
   })
   
   
+  
   output$grafico_sessoes_col <- renderPlotly({
     
     df_agg <- dados_plot_coletivo()
     previsto <- df_agg$Previsto[1]
     
-    limite_y <- max(c(df_agg$Count, previsto)) + 7
+    limite_y <- max(c(df_agg$Count, previsto), na.rm = TRUE) + 7
     
     g <- ggplot(df_agg, aes(x = Sessoes, y = Count, fill = Sessoes)) +
+      
       geom_bar(stat = "identity") +
       
       geom_hline(
@@ -16350,15 +16622,39 @@ server <- function(input, output, session) {
       ) +
       
       theme_stata() +
-      scale_y_continuous(limits = c(0, limite_y)) +
-      labs(x = "", y = "Presenças", title = "Presenças por Sessão")
+      
+      scale_y_continuous(
+        limits = c(0, limite_y)
+      ) +
+      
+      labs(
+        x = "",
+        y = "Presenças",
+        title = "Presenças por Sessão"
+      ) +
+      
+      theme(
+        legend.position = "none",
+        axis.text.x = element_text(
+          angle = 45,
+          hjust = 1,
+          vjust = 1,
+          size = 10,
+          face = "bold"
+        )
+      )
     
     ggplotly(g, tooltip = "text") %>%
       layout(
+        showlegend = FALSE,
         paper_bgcolor = "#f5f3f4",
-        plot_bgcolor = "#f5f3f4"
+        plot_bgcolor = "#f5f3f4",
+        xaxis = list(
+          tickangle = -45
+        )
       )
   })
+  
   
   
   
@@ -16450,6 +16746,7 @@ server <- function(input, output, session) {
   })
   
   
+  
   output$grafico_webinar <- renderPlotly({
     
     df_agg <- dados_plot_webinar()
@@ -16458,6 +16755,7 @@ server <- function(input, output, session) {
     limite_y <- max(c(df_agg$Count, previsto), na.rm = TRUE) + 7
     
     g <- ggplot(df_agg, aes(x = Sessoes, y = Count, fill = Sessoes)) +
+      
       geom_col() +
       
       geom_hline(
@@ -16483,15 +16781,39 @@ server <- function(input, output, session) {
       ) +
       
       theme_stata() +
-      scale_y_continuous(limits = c(0, limite_y)) +
-      labs(x = "", y = "Presenças", title = "Presenças por Sessão (Webinars)")
+      
+      scale_y_continuous(
+        limits = c(0, limite_y)
+      ) +
+      
+      labs(
+        x = "",
+        y = "Presenças",
+        title = "Presenças por Sessão (Webinars)"
+      ) +
+      
+      theme(
+        legend.position = "none",
+        axis.text.x = element_text(
+          angle = 45,
+          hjust = 1,
+          vjust = 1,
+          size = 10,
+          face = "bold"
+        )
+      )
     
     ggplotly(g, tooltip = "text") %>%
       layout(
+        showlegend = FALSE,
         paper_bgcolor = "#f5f3f4",
-        plot_bgcolor = "#f5f3f4"
+        plot_bgcolor = "#f5f3f4",
+        xaxis = list(
+          tickangle = -45
+        )
       )
   })
+  
   
   
   # ==========================================================
@@ -16714,6 +17036,7 @@ server <- function(input, output, session) {
   # Gráfico - Presenças por Sessão
   # ==========================================================
   
+  
   output$grafico_feira <- renderPlotly({
     
     df_agg <- dados_plot_feira()
@@ -16722,19 +17045,13 @@ server <- function(input, output, session) {
       return(NULL)
     }
     
-    
     previsto <- unique(df_agg$Previsto)[1]
-    
     
     # Limite superior do eixo Y
     limite_y <- max(
-      c(
-        df_agg$Count,
-        previsto
-      ),
+      c(df_agg$Count, previsto),
       na.rm = TRUE
     ) + 7
-    
     
     # ----------------------------------------------------------
     # Gráfico
@@ -16751,7 +17068,6 @@ server <- function(input, output, session) {
       
       geom_col() +
       
-      
       # Linha do previsto
       geom_hline(
         yintercept = previsto,
@@ -16759,7 +17075,6 @@ server <- function(input, output, session) {
         color = "purple",
         linewidth = 1.1
       ) +
-      
       
       # Valores nas barras
       geom_text(
@@ -16789,24 +17104,28 @@ server <- function(input, output, session) {
         fontface = "bold"
       ) +
       
-      
       theme_stata() +
       
-      
       scale_y_continuous(
-        limits = c(
-          0,
-          limite_y
-        )
+        limits = c(0, limite_y)
       ) +
-      
       
       labs(
         x = "",
         y = "Presenças",
         title = "Presenças por Sessão - Feiras_Nampula"
+      ) +
+      
+      theme(
+        legend.position = "none",
+        axis.text.x = element_text(
+          angle = 45,
+          hjust = 1,
+          vjust = 1,
+          size = 10,
+          face = "bold"
+        )
       )
-    
     
     # ----------------------------------------------------------
     # Plotly
@@ -16817,11 +17136,16 @@ server <- function(input, output, session) {
       tooltip = "text"
     ) %>%
       layout(
+        showlegend = FALSE,
         paper_bgcolor = "#f5f3f4",
-        plot_bgcolor = "#f5f3f4"
+        plot_bgcolor = "#f5f3f4",
+        xaxis = list(
+          tickangle = -45
+        )
       )
     
   })
+  
   
   
   # ==========================================================
@@ -16939,6 +17263,256 @@ server <- function(input, output, session) {
       options = list(
         pageLength = 10,
         scrollX = TRUE
+      )
+    )
+    
+  })
+  
+  
+  
+  # ============================================================
+  # DADOS FILTRADOS - PRESENÇAS INDIVIDUAIS
+  # ============================================================
+  
+  dados_filtrados_individual <- reactive({
+    
+    df <- Presencas_Individuais
+    
+    if (input$filtro_monitoria_presencas != "Todas") {
+      df <- df %>%
+        filter(Cidade == input$filtro_monitoria_presencas)
+    }
+    
+    df
+    
+  })
+  
+  # ============================================================
+  # DADOS PARA O GRÁFICO - PRESENÇAS INDIVIDUAIS
+  # ============================================================
+  
+  dados_plot_individual <- reactive({
+    
+    df <- dados_filtrados_individual()
+    
+    previsto <- 53
+    
+    col_sessoes <- grep(
+      "^Sessao_\\d+$|^Sessao\\d+$|^Sessão Individual \\d+$",
+      names(df),
+      value = TRUE
+    )
+    
+    if (length(col_sessoes) == 0) {
+      return(data.frame())
+    }
+    
+    col_sessoes <- col_sessoes[
+      order(as.numeric(stringr::str_extract(col_sessoes, "\\d+")))
+    ]
+    
+    df_long <- df %>%
+      pivot_longer(
+        cols = all_of(col_sessoes),
+        names_to = "Sessoes",
+        values_to = "Presenca"
+      )
+    
+    df_agg <- df_long %>%
+      filter(
+        !is.na(Presenca),
+        stringr::str_detect(
+          as.character(Presenca),
+          regex("Presente", ignore_case = TRUE)
+        )
+      ) %>%
+      group_by(Sessoes) %>%
+      summarise(
+        Count = n(),
+        .groups = "drop"
+      ) %>%
+      mutate(
+        Previsto = previsto,
+        Percentual = (Count / Previsto) * 100
+      ) %>%
+      mutate(
+        Sessoes = factor(
+          Sessoes,
+          levels = col_sessoes
+        )
+      )
+    
+    df_agg
+    
+  })
+  
+  # ============================================================
+  # GRÁFICO - PRESENÇAS INDIVIDUAIS
+  # ============================================================
+  
+  output$grafico_sessoes_ind <- renderPlotly({
+    
+    df_agg <- dados_plot_individual()
+    
+    if (nrow(df_agg) == 0) {
+      return(plotly_empty())
+    }
+    
+    previsto <- df_agg$Previsto[1]
+    
+    limite_y <- max(
+      c(df_agg$Count, previsto),
+      na.rm = TRUE
+    ) + 7
+    
+    g <- ggplot(
+      df_agg,
+      aes(
+        x = Sessoes,
+        y = Count,
+        fill = Sessoes
+      )
+    ) +
+      
+      geom_bar(
+        stat = "identity"
+      ) +
+      
+      geom_hline(
+        yintercept = previsto,
+        linetype = "dashed",
+        color = "#F77333",
+        linewidth = 1.2
+      ) +
+      
+      geom_text(
+        aes(
+          label = paste0(
+            Count,
+            "\n(",
+            round(Percentual, 1),
+            "%)"
+          ),
+          text = paste0(
+            "Sessão: ", Sessoes,
+            "<br>Presenças: ", Count,
+            "<br>Previsto: ", previsto,
+            "<br>Percentual: ",
+            round(Percentual, 1), "%"
+          )
+        ),
+        vjust = 1.2,
+        color = "black",
+        size = 4,
+        fontface = "bold"
+      ) +
+      
+      theme_stata() +
+      
+      scale_y_continuous(
+        limits = c(0, limite_y)
+      ) +
+      
+      labs(
+        x = "",
+        y = "Presenças",
+        title = "Presenças por Sessão Individual"
+      ) +
+      
+      theme(
+        legend.position = "none",
+        axis.text.x = element_text(
+          angle = 45,
+          hjust = 1,
+          vjust = 1,
+          size = 10,
+          face = "bold"
+        )
+      )
+    
+    ggplotly(
+      g,
+      tooltip = "text"
+    ) %>%
+      layout(
+        showlegend = FALSE,
+        paper_bgcolor = "#f5f3f4",
+        plot_bgcolor = "#f5f3f4",
+        xaxis = list(
+          tickangle = -45
+        )
+      )
+    
+  })
+  
+  # ============================================================
+  # FORMATAR PONTOS - PRESENÇAS INDIVIDUAIS
+  # ============================================================
+  
+  formatar_pontos_individual <- function(x) {
+    
+    ifelse(
+      is.na(x) | x == "" | x == "Ausente",
+      '<span style="color: red; font-size: 40px;">&#9679;</span>',
+      
+      ifelse(
+        x == "Presente",
+        '<span style="color: purple; font-size: 40px;">&#9679;</span>',
+        
+        '<span style="color: gray; font-size: 40px;">&#9679;</span>'
+      )
+    )
+    
+  }
+  
+  # ============================================================
+  # TABELA - PRESENÇAS INDIVIDUAIS
+  # ============================================================
+  
+  output$tabela_presencas_ind <- renderDataTable({
+    
+    df <- dados_filtrados_individual()
+    
+    col_sessoes <- grep(
+      "^Sessao_\\d+$|^Sessao\\d+$|^Sessão Individual \\d+$",
+      names(df),
+      value = TRUE
+    )
+    
+    col_sessoes_ordenadas <- col_sessoes[
+      order(
+        as.numeric(
+          stringr::str_extract(col_sessoes, "\\d+")
+        )
+      )
+    ]
+    
+    col_fixas <- setdiff(
+      names(df),
+      col_sessoes
+    )
+    
+    df <- df[
+      ,
+      c(col_fixas, col_sessoes_ordenadas),
+      drop = FALSE
+    ]
+    
+    df[col_sessoes_ordenadas] <- lapply(
+      df[col_sessoes_ordenadas],
+      formatar_pontos_individual
+    )
+    
+    datatable(
+      df,
+      escape = FALSE,
+      rownames = FALSE,
+      options = list(
+        pageLength = 15,
+        scrollX = TRUE,
+        autoWidth = TRUE,
+        dom = "Bfrtip",
+        buttons = c("copy", "csv", "excel")
       )
     )
     
@@ -24883,12 +25457,12 @@ server <- function(input, output, session) {
       write_xlsx(Presencas_colectivas, "Presencas_colectivas.xlsx")
       
       # ## 2. Presenças Individuais
-      # Presencas_Individuais <- RZohoCreator::get_records(
-      #   "associacaomuva", "monitoria", "Presen_as_Individuais_PAM_Report", access_token
-      # ) %>%
-      #   data.frame()
-      # 
-      # write_xlsx(Presencas_Individuais, "Presencas_Individuais.xlsx")
+      Presencas_Individuais <- RZohoCreator::get_records(
+        "associacaomuva", "monitoria", "Presen_as_Individuais_PAM_Report", access_token
+      ) %>%
+        data.frame()
+
+      write_xlsx(Presencas_Individuais, "Presencas_Individuais.xlsx")
       
       ## 3. Dados Financeiros
       Financeiro_Report <- RZohoCreator::get_records(
@@ -24909,7 +25483,7 @@ server <- function(input, output, session) {
       ## Retornar os objetos (opcional)
       return(list(
         # dados = dados,
-        # Presencas_Individuais = Presencas_Individuais,
+        Presencas_Individuais = Presencas_Individuais,
         Financeiro_Report = Financeiro_Report
         # RH_Empreendedoras = RH_Empreendedoras
       ))
