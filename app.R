@@ -408,13 +408,12 @@ ui <- navbarPage(
                   ),
                   
                   p(
-                    "A avaliação contempla as empreendedoras participantes do programa 
-              na cidade de Nampula ciclo 4, considerando os dados recolhidos 
-              no Baseline."
+                    "A avaliação comparativa contempla as empreendedoras participantes do programa na cidade de Nampula, 
+                    Ciclo 4, considerando os dados recolhidos no Baseline e no Endline."
                   ),
                   
                   p(
-                    "No Baseline, participaram 52 empreendedoras em Nampula."
+                    "No Baseline, participaram 52 empreendedoras em Nampula, das quais 34 concluíram a avaliação no Endline."
                   ),
                   
                   p(
@@ -422,13 +421,14 @@ ui <- navbarPage(
               estamos a considerar aquelas que realizaram tanto o Baseline como 
               o Endline. Desta forma, a análise permite comparar os resultados 
               das mesmas participantes nos dois momentos de avaliação."
-                  ),
-                  
-                  p(
-                    strong("Nota: "),
-                    "os resultados apresentados nas análises consideram 
-              apenas as empreendedoras que possuem informação no Baseline."
                   )
+              #     ,
+              #     
+              #     p(
+              #       strong("Nota: "),
+              #       "os resultados apresentados nas análises consideram 
+              # apenas as empreendedoras que possuem informação no Baseline."
+              #     )
                 )
               )
             ),
@@ -16039,7 +16039,7 @@ server <- function(input, output, session) {
       ) +
       
       labs(
-        title = "Selecionadas vs Início da Formação",
+        title = "",
         x = NULL,
         y = "Percentagem"
       ) +
@@ -16080,6 +16080,7 @@ server <- function(input, output, session) {
       )
   })
   
+  
   output$grafico2 <- renderPlot({
     
     dados <- dados_geral()
@@ -16104,12 +16105,9 @@ server <- function(input, output, session) {
     dados_iniciaram <- dados %>%
       dplyr::filter(
         Status %in% c(
-          "ACTIVA",
-          "ACTIVAS",
-          "ATIVA",
-          "ATIVAS",
-          "DESISTENTE",
-          "DESISTENTES"
+          "ACTIVA", "ACTIVAS",
+          "ATIVA", "ATIVAS",
+          "DESISTENTE", "DESISTENTES"
         )
       )
     
@@ -16120,10 +16118,8 @@ server <- function(input, output, session) {
     total_concluiu <- dados_iniciaram %>%
       dplyr::filter(
         Status %in% c(
-          "ACTIVA",
-          "ACTIVAS",
-          "ATIVA",
-          "ATIVAS"
+          "ACTIVA", "ACTIVAS",
+          "ATIVA", "ATIVAS"
         )
       ) %>%
       nrow()
@@ -16131,8 +16127,7 @@ server <- function(input, output, session) {
     total_desistentes <- dados_iniciaram %>%
       dplyr::filter(
         Status %in% c(
-          "DESISTENTE",
-          "DESISTENTES"
+          "DESISTENTE", "DESISTENTES"
         )
       ) %>%
       nrow()
@@ -16143,7 +16138,6 @@ server <- function(input, output, session) {
     
     total_iniciaram <- total_concluiu + total_desistentes
     
-    # Evitar divisão por zero
     if (total_iniciaram == 0) {
       return(
         ggplot() +
@@ -16151,7 +16145,7 @@ server <- function(input, output, session) {
             "text",
             x = 1,
             y = 1,
-            label = "Não existem dados de Na Formação ou Desistentes",
+            label = "Não existem dados disponíveis",
             size = 6,
             fontface = "bold"
           ) +
@@ -16165,19 +16159,16 @@ server <- function(input, output, session) {
     
     resumo <- data.frame(
       Categoria = c(
-        "Na Formação",
+        "Concluiu a Formação",
         "Desistentes"
       ),
-      
       Valor = c(
         total_concluiu,
         total_desistentes
       )
     ) %>%
       dplyr::mutate(
-        
         Percentual = Valor / total_iniciaram,
-        
         Label = paste0(
           Valor,
           "\n",
@@ -16188,17 +16179,17 @@ server <- function(input, output, session) {
         )
       )
     
-    # Ordem das barras
+    # Ordem das categorias
     resumo$Categoria <- factor(
       resumo$Categoria,
       levels = c(
-        "Na Formação",
+        "Concluiu a Formação",
         "Desistentes"
       )
     )
     
     # ============================================================
-    # 6. GRÁFICO — BARRAS LADO A LADO
+    # 6. GRÁFICO
     # ============================================================
     
     ggplot(
@@ -16210,26 +16201,18 @@ server <- function(input, output, session) {
       )
     ) +
       
-      # Barras lado a lado
       geom_col(
         width = 0.65
       ) +
       
-      # Valores no centro das barras
       geom_text(
-        aes(
-          label = Label
-        ),
-        position = position_stack(
-          vjust = 0.5
-        ),
+        aes(label = Label),
         color = "white",
         size = 6.5,
         fontface = "bold",
         lineheight = 0.9
       ) +
       
-      # Eixo Y em percentagem
       scale_y_continuous(
         labels = scales::percent_format(
           accuracy = 1
@@ -16243,13 +16226,12 @@ server <- function(input, output, session) {
       # Cores
       scale_fill_manual(
         values = c(
-          "Na Formação" = "#8054A2",
+          "Concluiu a Formação" = "#8054A2",
           "Desistentes" = "#69C7BE"
         ),
         drop = FALSE
       ) +
       
-      # Títulos
       labs(
         title = "Situação dos Participantes que Iniciaram a Formação",
         x = NULL,
@@ -16257,11 +16239,9 @@ server <- function(input, output, session) {
         fill = "Status"
       ) +
       
-      # Tema
       theme_stata() +
       
       theme(
-        
         plot.title = element_text(
           size = 16,
           face = "bold"
@@ -16291,16 +16271,17 @@ server <- function(input, output, session) {
         ),
         
         panel.background = element_rect(
-          fill = "#f5f3f4",
+          fill = "#F1F7F8",
           color = NA
         ),
         
         plot.background = element_rect(
-          fill = "#f5f3f4",
+          fill = "#F1F7F8",
           color = NA
         )
       )
   })
+  
   
   # ===============================================================
   # LEGENDA AUTOMÁTICA DOS DOIS GRÁFICOS
@@ -16503,7 +16484,7 @@ server <- function(input, output, session) {
             
             "<strong>",
             scales::comma(total_formacao),
-            " estão na formação</strong> (",
+            " concluíram a formação</strong> (",
             scales::percent(
               percentual_formacao,
               accuracy = 1

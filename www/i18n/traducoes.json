@@ -62,15 +62,15 @@
       "Hors 2026"
     ],
     [
-      "A avaliação contempla as empreendedoras participantes do programa nas cidades de Nampula, considerando os dados recolhidos no Baseline e no Endline.",
-      "The assessment covers women entrepreneurs participating in the programme in Nampula, based on data collected at Baseline and Endline.",
-      "L'évaluation couvre les entrepreneuses participant au programme dans les villes de Nampula, sur la base des données recueillies au Baseline et à l'Endline."
-    ],
+  "A avaliação comparativa contempla as empreendedoras participantes do programa na cidade de Nampula, Ciclo 4, considerando os dados recolhidos no Baseline e no Endline.",
+  "The comparative assessment covers women entrepreneurs participating in the programme in Nampula city, Cycle 4, based on data collected at Baseline and Endline.",
+  "L'évaluation comparative couvre les entrepreneuses participant au programme dans la ville de Nampula, Cycle 4, sur la base des données recueillies lors du Baseline et de l'Endline."
+],
     [
-      "No Baseline, participaram 52 empreendedoras em Nampula.",
-      "At Baseline, 52 women entrepreneurs participated in Nampula.",
-      "Au Baseline, 52 entrepreneuses ont participé à Nampula."
-    ],
+  "No Baseline, participaram 52 empreendedoras em Nampula, das quais 34 concluíram a avaliação no Endline.",
+  "At Baseline, 52 women entrepreneurs participated in Nampula, of whom 34 completed the Endline assessment.",
+  "Lors du Baseline, 52 entrepreneuses ont participé à Nampula, dont 34 ont terminé l'évaluation à l'Endline."
+],
     [
       "Para a análise da evolução das empreendedoras ao longo do programa, estamos a considerar aquelas que realizaram tanto o Baseline como o Endline. Desta forma, a análise permite comparar os resultados das mesmas participantes nos dois momentos de avaliação.",
       "To analyse the progress of women entrepreneurs throughout the programme, we consider those who completed both Baseline and Endline. This allows us to compare the results of the same participants at both assessment points.",
@@ -3926,6 +3926,97 @@
       "Indicator_ID",
       "ID_Indicateur"
     ],
+    [ 
+      "PROGRESSO DA TOC",
+        "TOC PROGRESS",
+        "PROGRÈS DE LA TOC"
+       ],
+      [
+      "Matriz de Indicadores do TOC",
+      "TOC Indicator Matrix",
+       "Matrice des indicateurs de la TOC"
+     ],
+     [
+  "Os gráficos abaixo apresentam uma visão geral do projeto, evidenciando o percurso das empreendedoras desde a seleção até à situação na formação nas cidades abrangidas pelo projeto.",
+  "The charts below provide an overview of the project, highlighting the journey of women entrepreneurs from selection to their training status in the cities covered by the project.",
+  "Les graphiques ci-dessous présentent une vue d'ensemble du projet, mettant en évidence le parcours des entrepreneures, depuis leur sélection jusqu'à leur situation dans la formation dans les villes couvertes par le projet."
+],
+[
+  "Foram selecionadas",
+  "A total of",
+  "Au total,"
+],
+[
+  " empreendedoras ()",
+  "women entrepreneurs",
+  "femmes entrepreneures"
+],
+[
+  "Destas,",
+  "Of these,",
+  "Parmi elles,"
+],
+[
+  "iniciaram a formação",
+  "started the training",
+  "ont commencé la formation"
+],
+[
+  "Entre as participantes que iniciaram a formação,",
+  "Among the participants who started the training,",
+  "Parmi les participantes ayant commencé la formation,"
+],
+[
+  "concluíram a formação",
+  "completed the training",
+  "ont terminé la formation"
+],
+[
+  "Situação dos Participantes que Iniciaram a Formação",
+  "Status of Participants Who Started the Training",
+  "Situation des participantes ayant commencé la formation"
+],
+[
+  "Percentagem",
+  "Percentage",
+  "Pourcentage"
+],
+[
+  "Concluiu a Formação",
+  "Completed the Training",
+  "A terminé la formation"
+],
+[
+  "Desistentes",
+  "Dropouts",
+  "Abandons"
+],
+[
+  "Status",
+  "Status",
+  "Statut"
+],
+[
+  "desistiram",
+  "dropped out",
+  "ont abandonné"
+],
+   
+[
+  "Percentagem",
+  "Percentage",
+  "Pourcentage"
+],
+[
+  "Status",
+  "Status",
+  "Statut"
+],
+[
+  "Não existem dados de Concluiu a Formação ou Desistentes",
+  "No data available for Completed the Training or Dropouts",
+  "Aucune donnée disponible pour les participantes ayant terminé la formation ou ayant abandonné"
+],
     [
       "mudanças na experiência de negociação dos participantes.",
       "changes in participants' negotiation experience.",
